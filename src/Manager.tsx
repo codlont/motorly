@@ -52,7 +52,7 @@ function Manager() {
     setForm({ year: String(vehicle.year), make: vehicle.make, model: vehicle.model, trim: vehicle.trim, price: String(vehicle.price), mileage: vehicle.mileage, condition: vehicle.condition, status: vehicle.status, image: vehicle.image });
     setShowForm(true);
   };
-  const saveVehicle = (event: React.FormEvent<HTMLFormElement>) => {
+  const saveVehicle = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     const item: Vehicle = { id: editing?.id ?? Date.now(), year: Number(form.year), make: form.make.trim(), model: form.model.trim(), trim: form.trim.trim(), price: Number(form.price), mileage: form.mileage.trim() || "Not specified", condition: form.condition as Vehicle["condition"], status: form.status as Vehicle["status"], image: form.image.trim() || "https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?auto=format&fit=crop&w=500&q=80" };
     setVehicles((current) => editing ? current.map((v) => v.id === editing.id ? item : v) : [item, ...current]);
