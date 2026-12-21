@@ -73,13 +73,13 @@ function Manager() {
 
   return <div className="manager-shell">
     <aside className={mobileNav ? "manager-sidebar mobile-open" : "manager-sidebar"}>
-      <div className="manager-brand"><a href="/" className="manager-wordmark">motorly<span>®</span></a><span className="manager-label">DEALERSHIP MANAGEMENT</span></div>
+      <div className="manager-brand"><a href="/" className="manager-wordmark">motorly<span>®</span></a><span className="manager-label">OWNER DASHBOARD PREVIEW</span></div>
       <div className="manager-workspace"><span className="workspace-avatar">M</span><span><strong>Motorly California</strong><small>Owner workspace</small></span><ChevronDown size={15} /></div>
       <div className="manager-nav-label">WORKSPACE</div>
       <nav>{navItems.map(({ label, icon: Icon, count }) => <button key={label} className={section === label ? "manager-nav-item selected" : "manager-nav-item"} onClick={() => { setSection(label); setMobileNav(false); }}><Icon size={18} /><span>{label}</span>{count !== undefined && <small>{count}</small>}</button>)}</nav>
       <div className="manager-nav-label manager-nav-spaced">PREFERENCES</div>
       <nav><button className="manager-nav-item" onClick={() => setNotice("Settings will be connected in a later release")}><Settings size={18}/><span>Settings</span></button><button className="manager-nav-item" onClick={() => setNotice("Help centre is coming soon")}><CircleHelp size={18}/><span>Help centre</span></button></nav>
-      <div className="sidebar-bottom"><div className="secure-note"><ShieldCheck size={17}/><span><strong>Private workspace</strong><small>Owner access only</small></span></div><a href="/" className="back-store"><ArrowDownRight size={16}/> View storefront</a></div>
+      <div className="sidebar-bottom"><div className="secure-note"><ShieldCheck size={17}/><span><strong>Dashboard preview</strong><small>Authentication not connected</small></span></div><a href="/" className="back-store"><ArrowDownRight size={16}/> View storefront</a></div>
     </aside>
 
     <div className="manager-main">
