@@ -1,0 +1,6 @@
+{
+  "rewrites": [
+    { "source": "/manager", "destination": "/" },
+    { "source": "/manager/(.*)", "destination": "/" }
+  ]
+}
