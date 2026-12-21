@@ -1,9 +1,9 @@
 import { useMemo, useState } from "react";
+import type { FormEvent } from "react";
 import {
   Activity, ArrowDownRight, ArrowUpRight, Bell, CarFront, Check, ChevronDown,
-  CircleHelp, Command, Download, Eye, Filter, Gauge, Globe2, LayoutDashboard,
-  LogOut, Menu, MessageSquare, MoreHorizontal, Plus, Search, Settings, ShieldCheck,
-  SlidersHorizontal, Sparkles, TrendingUp, Truck, Upload, X
+  CircleHelp, Download, Filter, LayoutDashboard, Menu, MessageSquare,
+  MoreHorizontal, Plus, Search, Settings, ShieldCheck, Sparkles, TrendingUp, Truck, X
 } from "lucide-react";
 import "./manager.css";
 
