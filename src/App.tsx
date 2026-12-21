@@ -1,8 +1,7 @@
 import { useMemo, useState } from "react";
 import {
-  ArrowDownRight, ArrowRight, ArrowUpRight, Bookmark, CarFront, Check,
-  ChevronDown, ChevronLeft, ChevronRight, Globe2, Heart, Menu, Search,
-  ShieldCheck, SlidersHorizontal, Sparkles, Truck, X
+  ArrowDownRight, ArrowRight, ArrowUpRight, Check, Globe2, Heart, Menu,
+  Search, ShieldCheck, SlidersHorizontal, Truck, X
 } from "lucide-react";
 
 type Vehicle = {
