@@ -1,6 +1,6 @@
 import { useMemo, useRef, useState } from "react";
 import {
-  ArrowDownRight, ArrowLeft, ArrowRight, ArrowUpRight, Check, ChevronLeft, ChevronRight, Globe2, Heart, Menu,
+  ArrowDownRight, ArrowRight, ArrowUpRight, Check, ChevronLeft, ChevronRight, Globe2, Heart, Menu,
   Search, ShieldCheck, SlidersHorizontal, Truck, X
 } from "lucide-react";
 
