@@ -1,6 +1,6 @@
-import { useMemo, useState } from "react";
+import { useMemo, useRef, useState } from "react";
 import {
-  ArrowDownRight, ArrowRight, ArrowUpRight, Check, Globe2, Heart, Menu,
+  ArrowDownRight, ArrowLeft, ArrowRight, ArrowUpRight, Check, ChevronLeft, ChevronRight, Globe2, Heart, Menu,
   Search, ShieldCheck, SlidersHorizontal, Truck, X
 } from "lucide-react";
 
@@ -37,6 +37,8 @@ function App() {
   const [selectedVehicle, setSelectedVehicle] = useState<Vehicle | null>(null);
   const [shippingOpen, setShippingOpen] = useState(false);
   const [toast, setToast] = useState("");
+  const featuredTrack = useRef<HTMLDivElement>(null);
+  const slideFeatured = (direction: number) => featuredTrack.current?.scrollBy({ left: direction * (featuredTrack.current.clientWidth * 0.72), behavior: "smooth" });
 
   const filteredVehicles = useMemo(() => vehicles.filter((car) => {
     const matchesFilter = activeFilter === "All vehicles" || car.type === activeFilter || car.category === activeFilter;
@@ -85,6 +87,21 @@ function App() {
             <div className="hero-image-card"><span className="mini-label">A DIFFERENT KIND OF DEALERSHIP</span><strong>Good cars.<br />Good people.<br /><i>Good journeys.</i></strong><ArrowDownRight size={22} /></div>
           </div>
           <div className="hero-index">01 <span /> 04</div>
+        </section>
+
+
+        <section className="featured-section" id="arrivals">
+          <div className="featured-heading">
+            <div><div className="eyebrow"><span className="eyebrow-line" /> THE MOTORLY SELECTION</div><h2>In the <em>spotlight.</em></h2><p>A closer look at a few cars worth getting excited about.</p></div>
+            <div className="featured-controls"><span>01 — 0{vehicles.length}</span><button aria-label="Previous featured cars" onClick={() => slideFeatured(-1)}><ChevronLeft /></button><button aria-label="Next featured cars" onClick={() => slideFeatured(1)}><ChevronRight /></button></div>
+          </div>
+          <div className="featured-track" ref={featuredTrack}>
+            {vehicles.map((car, index) => <article className="featured-card" key={car.id} onClick={() => setSelectedVehicle(car)}>
+              <div className="featured-photo"><img src={car.image} alt={`${car.year} ${car.make} ${car.model}`} loading="lazy" /><span className="featured-number">0{index + 1}</span><button className={saved.includes(car.id) ? "featured-save is-saved" : "featured-save"} aria-label="Save vehicle" onClick={(event) => { event.stopPropagation(); toggleSaved(car.id); }}><Heart size={18} fill={saved.includes(car.id) ? "currentColor" : "none"} /></button><span className="featured-open"><ArrowUpRight size={20} /></span></div>
+              <div className="featured-info"><div><span>{car.type.toUpperCase()} · {car.year}</span><h3>{car.make} <em>{car.model}</em></h3><p>{car.trim}</p></div><strong>{money(car.price)}</strong></div>
+            </article>)}
+          </div>
+          <div className="featured-bottom"><span>SCROLL TO EXPLORE THE COLLECTION</span><div className="featured-progress"><i /></div><a href="#inventory">Explore all vehicles <ArrowUpRight size={15} /></a></div>
         </section>
 
         <section className="inventory-section" id="inventory">
