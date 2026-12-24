@@ -3,9 +3,9 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#f7f7f5" />
-    <meta name="description" content="Discover exceptional new and pre-owned vehicles at Motorly, a California-based automotive dealership." />
-    <title>Motorly — Find your next drive</title>
+    <meta name="theme-color" content="#f7f7f4" />
+    <meta name="description" content="Motorly is an open automotive marketplace connecting buyers with independent car suppliers and dealerships." />
+    <title>Motorly — The Open Automotive Market</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -24,68 +24,15 @@
     </style>
     <script>
       (function () {
-        var errors = [];
-        var ready = false;
-        var box;
-        function addError(label, detail) {
-          var message = label + (detail ? ": " + detail : "");
-          errors.push(message);
-          if (errors.length > 30) errors.shift();
-          render();
-        }
-        function render() {
-          if (!box) return;
-          var status = box.querySelector("#motorly-diagnostics-status");
-          var output = box.querySelector("#motorly-diagnostics-output");
-          var shell = document.getElementById("motorly-diagnostics");
-          status.textContent = errors.length ? errors.length + " issue(s) detected" : (ready ? "App mounted successfully" : "Waiting for app to start");
-          output.textContent = errors.length ? errors.join("\n\n") : (ready ? "No browser errors have been detected." : "The page shell loaded, but the React app has not confirmed that it mounted yet. If this remains, check the failed files and network requests below.");
-          if (shell) shell.classList.toggle("has-error", errors.length > 0);
-        }
-        function openPanel() { if (box) box.style.display = "block"; render(); }
-        function closePanel() { if (box) box.style.display = "none"; }
-        function boot() {
-          var shell = document.createElement("div");
-          shell.id = "motorly-diagnostics";
-          shell.innerHTML = '<button type="button" id="motorly-diagnostics-open">Diagnostics</button><section id="motorly-diagnostics-panel" role="dialog" aria-modal="true"><h2>Motorly loading diagnostics</h2><p id="motorly-diagnostics-status">Checking page…</p><p>This panel collects browser startup errors and failed file loads so we can identify why the site is blank.</p><pre id="motorly-diagnostics-output"></pre><div class="actions"><button type="button" id="motorly-diagnostics-copy">Copy report</button><button type="button" class="close" id="motorly-diagnostics-close">Close</button><button type="button" id="motorly-diagnostics-reload">Reload page</button></div></section>';
-          document.body.appendChild(shell);
-          box = shell.querySelector("#motorly-diagnostics-panel");
-          shell.querySelector("#motorly-diagnostics-open").addEventListener("click", openPanel);
-          shell.querySelector("#motorly-diagnostics-close").addEventListener("click", closePanel);
-          shell.querySelector("#motorly-diagnostics-reload").addEventListener("click", function(){ location.reload(); });
-          shell.querySelector("#motorly-diagnostics-copy").addEventListener("click", function(){
-            var report = "Motorly diagnostics\nURL: " + location.href + "\nUser agent: " + navigator.userAgent + "\nApp mounted: " + ready + "\n\n" + (errors.length ? errors.join("\n\n") : "No browser errors captured.");
-            if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(report).then(function(){ shell.querySelector("#motorly-diagnostics-copy").textContent = "Copied"; }).catch(function(){ window.prompt("Copy this report:", report); });
-            else window.prompt("Copy this report:", report);
-          });
-          render();
-          setTimeout(function(){
-            var root = document.getElementById("root");
-            if (!ready && (!root || !root.childNodes.length)) {
-              addError("Startup timeout", "The app did not render within 12 seconds. The JavaScript entry file may not have loaded or may have stopped before mounting.");
-              openPanel();
-            }
-          }, 12000);
-        }
-        window.addEventListener("error", function(event) {
-          if (event.target && event.target !== window) {
-            var target = event.target;
-            addError("Asset failed to load", (target.tagName || "resource") + " " + (target.src || target.href || "unknown URL"));
-          } else {
-            addError("JavaScript error", (event.message || "Unknown error") + (event.filename ? " at " + event.filename + ":" + event.lineno + ":" + event.colno : ""));
-          }
-        }, true);
-        window.addEventListener("unhandledrejection", function(event) {
-          var reason = event.reason;
-          addError("Unhandled promise rejection", reason && (reason.stack || reason.message) ? (reason.stack || reason.message) : String(reason));
-        });
-        window.__MOTORLY_MARK_READY__ = function(){ ready = true; render(); };
-        if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot); else boot();
+        var errors = [], ready = false, box;
+        function addError(label, detail) { errors.push(label + (detail ? ": " + detail : "")); if (errors.length > 30) errors.shift(); render(); }
+        function render() { if (!box) return; var status=box.querySelector("#motorly-diagnostics-status"), output=box.querySelector("#motorly-diagnostics-output"), shell=document.getElementById("motorly-diagnostics"); status.textContent=errors.length?errors.length+" issue(s) detected":(ready?"App mounted successfully":"Waiting for app to start"); output.textContent=errors.length?errors.join("\n\n"):(ready?"No browser errors have been detected.":"The app has not confirmed its first render."); if(shell)shell.classList.toggle("has-error",errors.length>0); }
+        function boot() { var shell=document.createElement("div"); shell.id="motorly-diagnostics"; shell.innerHTML='<button type="button" id="motorly-diagnostics-open">Diagnostics</button><section id="motorly-diagnostics-panel"><h2>Motorly loading diagnostics</h2><p id="motorly-diagnostics-status">Checking page…</p><pre id="motorly-diagnostics-output"></pre><div class="actions"><button id="motorly-diagnostics-copy">Copy report</button><button class="close" id="motorly-diagnostics-close">Close</button><button id="motorly-diagnostics-reload">Reload page</button></div></section>'; document.body.appendChild(shell); box=shell.querySelector("#motorly-diagnostics-panel"); shell.querySelector("#motorly-diagnostics-open").onclick=function(){box.style.display="block";render();}; shell.querySelector("#motorly-diagnostics-close").onclick=function(){box.style.display="none";}; shell.querySelector("#motorly-diagnostics-reload").onclick=function(){location.reload();}; shell.querySelector("#motorly-diagnostics-copy").onclick=function(){var report="Motorly diagnostics\n"+location.href+"\n"+errors.join("\n"); if(navigator.clipboard)navigator.clipboard.writeText(report);else window.prompt("Copy report",report);}; render(); setTimeout(function(){var root=document.getElementById("root");if(!ready&&(!root||!root.childNodes.length)){addError("Startup timeout","React did not mount within 12 seconds.");box.style.display="block";}},12000); }
+        window.addEventListener("error",function(e){if(e.target&&e.target!==window)addError("Asset failed to load",(e.target.tagName||"resource")+" "+(e.target.src||e.target.href||"unknown"));else addError("JavaScript error",(e.message||"Unknown")+(e.filename?" at "+e.filename+":"+e.lineno:""));},true);
+        window.addEventListener("unhandledrejection",function(e){var r=e.reason;addError("Unhandled promise rejection",r&&(r.stack||r.message)?(r.stack||r.message):String(r));});
+        window.__MOTORLY_MARK_READY__=function(){ready=true;render();}; if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",boot);else boot();
       })();
     </script>
   </head>
-  <body>
-    <div id="root"></div>
-    <script type="module" src="/src/main.tsx"></script>
-  </body>
+  <body><div id="root"></div><script type="module" src="/src/main.tsx"></script></body>
 </html>
