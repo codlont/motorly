@@ -1,158 +1,39 @@
-import { useMemo, useRef, useState } from "react";
-import {
-  ArrowDownRight, ArrowRight, ArrowUpRight, Check, ChevronLeft, ChevronRight, Globe2, Heart, Menu,
-  Search, ShieldCheck, SlidersHorizontal, Truck, X
-} from "lucide-react";
+import { useMemo, useState } from "react";
+import { ArrowRight, ArrowUpRight, BadgeCheck, Building2, CarFront, Check, ChevronDown, CircleHelp, Globe2, Heart, MapPin, Menu, MessageCircle, Search, ShieldCheck, SlidersHorizontal, Store, Users, X } from "lucide-react";
 
-type Vehicle = {
-  id: number;
-  year: number;
-  make: string;
-  model: string;
-  trim: string;
-  price: number;
-  mileage: string;
-  type: "New" | "Pre-owned";
-  category: string;
-  image: string;
-  tag?: string;
-};
-
-const vehicles: Vehicle[] = [
-  { id: 1, year: 2025, make: "Porsche", model: "911 Carrera", trim: "Carrera GTS · PDK", price: 168900, mileage: "1,240 mi", type: "Pre-owned", category: "Coupe", image: "https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=1200&q=85", tag: "JUST ARRIVED" },
-  { id: 2, year: 2025, make: "Mercedes-Benz", model: "AMG GT", trim: "AMG GT 55 · 4MATIC+", price: 142500, mileage: "New", type: "New", category: "Coupe", image: "https://images.unsplash.com/photo-1618843479313-40f8afb4b4d8?auto=format&fit=crop&w=1200&q=85", tag: "NEW ARRIVAL" },
-  { id: 3, year: 2024, make: "BMW", model: "M4 Competition", trim: "Competition xDrive", price: 89400, mileage: "5,810 mi", type: "Pre-owned", category: "Coupe", image: "https://images.unsplash.com/photo-1555215695-3004980ad54e?auto=format&fit=crop&w=1200&q=85" },
-  { id: 4, year: 2025, make: "Range Rover", model: "Sport", trim: "Dynamic SE · P400", price: 119900, mileage: "New", type: "New", category: "SUV", image: "https://images.unsplash.com/photo-1606664515524-ed2f786a0bd6?auto=format&fit=crop&w=1200&q=85" },
-  { id: 5, year: 2023, make: "Audi", model: "RS  e-tron GT", trim: " quattro", price: 103800, mileage: "8,420 mi", type: "Pre-owned", category: "Electric", image: "https://images.unsplash.com/photo-1606664515524-ed2f786a0bd6?auto=format&fit=crop&w=1200&q=85", tag: "LOW MILEAGE" },
-  { id: 6, year: 2024, make: "Lexus", model: "LC 500", trim: "Inspiration Series", price: 101500, mileage: "3,190 mi", type: "Pre-owned", category: "Coupe", image: "https://images.unsplash.com/photo-1614200187524-dc4b892acf16?auto=format&fit=crop&w=1200&q=85" },
-];
-
-const money = (value: number) => new Intl.NumberFormat("en-US", { style: "currency", currency: "USD", maximumFractionDigits: 0 }).format(value);
-
-function App() {
-  const [menuOpen, setMenuOpen] = useState(false);
-  const [activeFilter, setActiveFilter] = useState("All vehicles");
-  const [search, setSearch] = useState("");
-  const [saved, setSaved] = useState<number[]>([]);
-  const [selectedVehicle, setSelectedVehicle] = useState<Vehicle | null>(null);
-  const [shippingOpen, setShippingOpen] = useState(false);
-  const [toast, setToast] = useState("");
-  const featuredTrack = useRef<HTMLDivElement>(null);
-  const slideFeatured = (direction: number) => featuredTrack.current?.scrollBy({ left: direction * (featuredTrack.current.clientWidth * 0.72), behavior: "smooth" });
-
-  const filteredVehicles = useMemo(() => vehicles.filter((car) => {
-    const matchesFilter = activeFilter === "All vehicles" || car.type === activeFilter || car.category === activeFilter;
-    const haystack = `${car.year} ${car.make} ${car.model} ${car.trim}`.toLowerCase();
-    return matchesFilter && haystack.includes(search.toLowerCase());
-  }), [activeFilter, search]);
-
-  const toggleSaved = (id: number) => setSaved((current) => current.includes(id) ? current.filter((item) => item !== id) : [...current, id]);
-
-  const showToast = (message: string) => {
-    setToast(message);
-    window.setTimeout(() => setToast(""), 2800);
-  };
-
-  return (
-    <div className="site-shell">
-      <div className="announcement"><span>CALIFORNIA, USA</span><span className="announcement-dot" /> <span>EXCEPTIONAL CARS. A MORE PERSONAL EXPERIENCE.</span><button onClick={() => setShippingOpen(true)}>Worldwide shipping enquiries <ArrowUpRight size={13} /></button></div>
-      <header className="header">
-        <a className="wordmark" href="#" aria-label="Motorly home">motorly<span>®</span></a>
-        <nav className={menuOpen ? "nav nav-open" : "nav"}>
-          <a className="nav-active" href="#inventory" onClick={() => setMenuOpen(false)}>Inventory</a>
-          <a href="#arrivals" onClick={() => setMenuOpen(false)}>New arrivals</a>
-          <a href="#experience" onClick={() => setMenuOpen(false)}>The Motorly difference</a>
-          <a href="#shipping" onClick={() => { setMenuOpen(false); setShippingOpen(true); }}>Shipping</a>
-        </nav>
-        <div className="header-actions">
-          <button className="icon-button saved-head" aria-label="Saved vehicles" onClick={() => showToast(saved.length ? `${saved.length} vehicle(s) saved` : "Your saved list is empty")}><Heart size={18} /><span>{saved.length || ""}</span></button>
-          <a className="contact-link" href="#contact">Talk to our team <ArrowUpRight size={15} /></a>
-          <button className="menu-toggle" aria-label="Toggle menu" onClick={() => setMenuOpen(!menuOpen)}>{menuOpen ? <X /> : <Menu />}</button>
-        </div>
-      </header>
-
-      <main>
-        <section className="hero">
-          <div className="hero-copy">
-            <div className="eyebrow"><span className="eyebrow-line" /> THE DRIVE, RECONSIDERED</div>
-            <h1>Find the car<br />that feels <em>like you.</em></h1>
-            <p className="hero-description">A considered collection of exceptional new and pre-owned vehicles, selected with care in California.</p>
-            <div className="hero-buttons"><a className="button button-dark" href="#inventory">Explore inventory <ArrowUpRight size={16} /></a><a className="text-button" href="#experience">Discover Motorly <ArrowRight size={16} /></a></div>
-            <div className="hero-foot"><div className="hero-stat"><strong>CURATED</strong><span>Vehicles worth the drive</span></div><div className="hero-stat"><strong>PERSONAL</strong><span>People, not pressure</span></div></div>
-          </div>
-          <div className="hero-visual">
-            <img src="https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=1800&q=90" alt="Porsche sports car on a mountain road" />
-            <div className="hero-image-shade" />
-            <div className="hero-image-caption"><span>01 / THE MOTORLY EDIT</span><span>CALIFORNIA · EST. 2025</span></div>
-            <div className="hero-image-card"><span className="mini-label">A DIFFERENT KIND OF DEALERSHIP</span><strong>Good cars.<br />Good people.<br /><i>Good journeys.</i></strong><ArrowDownRight size={22} /></div>
-          </div>
-          <div className="hero-index">01 <span /> 04</div>
-        </section>
-
-
-        <section className="featured-section" id="arrivals">
-          <div className="featured-heading">
-            <div><div className="eyebrow"><span className="eyebrow-line" /> THE MOTORLY SELECTION</div><h2>In the <em>spotlight.</em></h2><p>A closer look at a few cars worth getting excited about.</p></div>
-            <div className="featured-controls"><span>01 — 0{vehicles.length}</span><button aria-label="Previous featured cars" onClick={() => slideFeatured(-1)}><ChevronLeft /></button><button aria-label="Next featured cars" onClick={() => slideFeatured(1)}><ChevronRight /></button></div>
-          </div>
-          <div className="featured-track" ref={featuredTrack}>
-            {vehicles.map((car, index) => <article className="featured-card" key={car.id} onClick={() => setSelectedVehicle(car)}>
-              <div className="featured-photo"><img src={car.image} alt={`${car.year} ${car.make} ${car.model}`} loading="lazy" /><span className="featured-number">0{index + 1}</span><button className={saved.includes(car.id) ? "featured-save is-saved" : "featured-save"} aria-label="Save vehicle" onClick={(event) => { event.stopPropagation(); toggleSaved(car.id); }}><Heart size={18} fill={saved.includes(car.id) ? "currentColor" : "none"} /></button><span className="featured-open"><ArrowUpRight size={20} /></span></div>
-              <div className="featured-info"><div><span>{car.type.toUpperCase()} · {car.year}</span><h3>{car.make} <em>{car.model}</em></h3><p>{car.trim}</p></div><strong>{money(car.price)}</strong></div>
-            </article>)}
-          </div>
-          <div className="featured-bottom"><span>SCROLL TO EXPLORE THE COLLECTION</span><div className="featured-progress"><i /></div><a href="#inventory">Explore all vehicles <ArrowUpRight size={15} /></a></div>
-        </section>
-
-        <section className="inventory-section" id="inventory">
-          <div className="section-heading">
-            <div><div className="eyebrow"><span className="eyebrow-line" /> THE COLLECTION</div><h2>Find your <em>next drive.</em></h2></div>
-            <a href="#all-inventory" className="view-all">View all inventory <ArrowUpRight size={16} /></a>
-          </div>
-          <div className="inventory-toolbar">
-            <div className="filter-tabs">{["All vehicles", "New", "Pre-owned", "SUV", "Coupe"].map((filter) => <button key={filter} className={activeFilter === filter ? "filter-tab active" : "filter-tab"} onClick={() => setActiveFilter(filter)}>{filter}</button>)}</div>
-            <label className="search-field"><Search size={16} /><input value={search} onChange={(event) => setSearch(event.target.value)} placeholder="Search make or model" /><SlidersHorizontal size={16} /></label>
-          </div>
-          <div className="vehicle-grid" id="all-inventory">
-            {filteredVehicles.slice(0, 4).map((car) => <article className="vehicle-card" key={car.id}>
-              <div className="vehicle-image-wrap" onClick={() => setSelectedVehicle(car)} role="button" tabIndex={0} onKeyDown={(event) => event.key === "Enter" && setSelectedVehicle(car)}>
-                <img src={car.image} alt={`${car.year} ${car.make} ${car.model}`} loading="lazy" />
-                {car.tag && <span className="vehicle-tag">{car.tag}</span>}
-                <button className={saved.includes(car.id) ? "save-button is-saved" : "save-button"} aria-label="Save vehicle" onClick={(event) => { event.stopPropagation(); toggleSaved(car.id); }}><Heart size={17} fill={saved.includes(car.id) ? "currentColor" : "none"} /></button>
-                <span className="image-arrow"><ArrowUpRight size={17} /></span>
-              </div>
-              <div className="vehicle-meta"><span>{car.type.toUpperCase()}</span><span>{car.mileage}</span></div>
-              <h3>{car.year} {car.make} {car.model}</h3>
-              <p className="vehicle-trim">{car.trim}</p>
-              <div className="vehicle-bottom"><strong>{money(car.price)}</strong><button onClick={() => setSelectedVehicle(car)}>View details <ArrowUpRight size={14} /></button></div>
-            </article>)}
-            {filteredVehicles.length === 0 && <div className="empty-state">No vehicles match that search. Try another make or model.</div>}
-          </div>
-          <div className="inventory-bottom"><span>Showing {Math.min(filteredVehicles.length, 4)} of {filteredVehicles.length} featured vehicles</span><a href="#contact">Looking for something specific? <ArrowRight size={14} /></a></div>
-        </section>
-
-        <section className="manifesto" id="experience">
-          <div className="manifesto-image"><img src="https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?auto=format&fit=crop&w=1400&q=85" alt="Premium car detail" loading="lazy" /><span>THE MOTORLY APPROACH / 001</span></div>
-          <div className="manifesto-copy"><div className="eyebrow"><span className="eyebrow-line" /> MORE THAN A TRANSACTION</div><h2>Buying a car<br />should feel as<br /><em>good as driving it.</em></h2><p>We believe the right car is about more than a spec sheet. It is the feeling when you turn the key, the confidence in your choice, and the people who help you get there.</p><a className="text-button" href="#contact">Get to know us <ArrowRight size={16} /></a><div className="manifesto-mark">M<span>.</span></div></div>
-        </section>
-
-        <section className="service-strip" id="shipping">
-          <div className="service-intro"><div className="eyebrow"><span className="eyebrow-line" /> FROM CALIFORNIA, OUTWARD</div><h2>Your next drive<br /><em>has no borders.</em></h2><p>Found the right car from overseas? Talk to our team about export arrangements and destination-specific shipping options.</p><button className="button button-dark" onClick={() => setShippingOpen(true)}>Ask about shipping <ArrowUpRight size={16} /></button></div>
-          <div className="service-items"><div className="service-item"><span className="service-icon"><Globe2 /></span><div><strong>Worldwide enquiries</strong><p>Tell us where you are and we'll discuss possible arrangements.</p></div><ArrowUpRight size={17} /></div><div className="service-item"><span className="service-icon"><ShieldCheck /></span><div><strong>Clear information</strong><p>Transparent vehicle details and guidance on export considerations.</p></div><ArrowUpRight size={17} /></div><div className="service-item"><span className="service-icon"><Truck /></span><div><strong>Shipping conversations</strong><p>Request a tailored quote. Duties and import rules depend on destination.</p></div><ArrowUpRight size={17} /></div></div>
-        </section>
-
-        <section className="contact-band" id="contact"><div><div className="eyebrow"><span className="eyebrow-line" /> LET'S FIND YOURS</div><h2>Have a car in mind?</h2><p>Tell us what you're looking for. We'll take it from there.</p></div><a className="button button-light" href="mailto:hello@motorly.com?subject=Motorly%20vehicle%20enquiry">Talk to Motorly <ArrowUpRight size={16} /></a></section>
-      </main>
-
-      <footer className="footer"><a className="wordmark footer-mark" href="#">motorly<span>®</span></a><span>© 2026 MOTORLY. ALL RIGHTS RESERVED.</span><span>CALIFORNIA, USA</span><a href="#top">BACK TO TOP ↑</a></footer>
-
-      {selectedVehicle && <div className="modal-backdrop" onClick={() => setSelectedVehicle(null)}><div className="vehicle-modal" onClick={(event) => event.stopPropagation()}><button className="modal-close" onClick={() => setSelectedVehicle(null)}><X /></button><img src={selectedVehicle.image} alt={selectedVehicle.model} /><div className="modal-content"><span className="eyebrow">MOTORLY COLLECTION / {String(selectedVehicle.id).padStart(2, "0")}</span><h2>{selectedVehicle.year} {selectedVehicle.make} {selectedVehicle.model}</h2><p>{selectedVehicle.trim}</p><strong className="modal-price">{money(selectedVehicle.price)}</strong><div className="modal-specs"><span>{selectedVehicle.type}</span><span>{selectedVehicle.mileage}</span><span>{selectedVehicle.category}</span></div><p className="modal-note">Interested in this vehicle? Contact our California team for availability, a full specification sheet, additional photos or a shipping enquiry.</p><a className="button button-dark" href={`mailto:hello@motorly.com?subject=${encodeURIComponent(`Enquiry: ${selectedVehicle.year} ${selectedVehicle.make} ${selectedVehicle.model}`)}`}>Enquire about this vehicle <ArrowUpRight size={16} /></a></div></div></div>}
-
-      {shippingOpen && <div className="modal-backdrop" onClick={() => setShippingOpen(false)}><div className="shipping-modal" onClick={(event) => event.stopPropagation()}><button className="modal-close" onClick={() => setShippingOpen(false)}><X /></button><div className="eyebrow"><span className="eyebrow-line" /> MOTORLY WORLDWIDE</div><h2>Where would you<br /><em>like your car delivered?</em></h2><p>Send us your destination and the vehicle you're interested in. Our team can review possible export and shipping arrangements.</p><form onSubmit={(event) => { event.preventDefault(); const form = new FormData(event.currentTarget); const subject = encodeURIComponent("Motorly worldwide shipping enquiry"); const body = encodeURIComponent(`Name: ${form.get("name")}\nEmail: ${form.get("email")}\nDestination: ${form.get("destination")}\nVehicle: ${form.get("vehicle")}\nMessage: ${form.get("message")}`); window.location.href = `mailto:hello@motorly.com?subject=${subject}&body=${body}`; }}><input name="name" placeholder="Your name" required /><input name="email" type="email" placeholder="Email address" required /><input name="destination" placeholder="Country / destination" required /><input name="vehicle" placeholder="Vehicle of interest (optional)" /><textarea name="message" placeholder="Anything else we should know?" rows={3} /><button className="button button-dark" type="submit">Prepare enquiry <ArrowUpRight size={16} /></button><small>Submitting opens your email app. Shipping availability, costs and import requirements are confirmed individually.</small></form></div></div>}
-
-      {toast && <div className="toast"><Check size={16} /> {toast}</div>}
-    </div>
-  );
+type Supplier = { id:number; name:string; city:string; state:string; country:string; type:string; rating:string; listings:number; verified:boolean; initials:string; };
+type Vehicle = { id:number; year:number; make:string; model:string; trim:string; price:number; mileage:string; condition:"New"|"Used"; category:string; image:string; supplier:number; };
+const supplierCities = [{city:"Los Angeles",state:"California"},{city:"San Diego",state:"California"},{city:"San Francisco",state:"California"},{city:"Miami",state:"Florida"},{city:"Dallas",state:"Texas"},{city:"Houston",state:"Texas"},{city:"New York",state:"New York"},{city:"Atlanta",state:"Georgia"},{city:"Chicago",state:"Illinois"},{city:"Phoenix",state:"Arizona"},{city:"Seattle",state:"Washington"},{city:"Las Vegas",state:"Nevada"}];
+const supplierTypes = ["Independent dealer","Franchise dealership","Luxury vehicle specialist","Used car retailer","Wholesale supplier","Electric vehicle specialist"];
+const suppliers:Supplier[] = Array.from({length:120},(_,i)=>{const place=supplierCities[i%supplierCities.length];const num=String(i+1).padStart(3,"0");return {id:i+1,name:"Motorly Demo Partner "+num,city:place.city,state:place.state,country:"United States",type:supplierTypes[i%supplierTypes.length],rating:(4.6+(i%5)*.1).toFixed(1),listings:8+(i*7)%46,verified:i%4!==0,initials:"D"+num.slice(-2)};});
+const catalog=[["Porsche","911 Carrera","Carrera GTS · PDK",168900,"Coupe","https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=1200&q=85"],["Mercedes-Benz","AMG GT","AMG GT 55 · 4MATIC+",142500,"Coupe","https://images.unsplash.com/photo-1618843479313-40f8afb4b4d8?auto=format&fit=crop&w=1200&q=85"],["BMW","M4 Competition","Competition xDrive",89400,"Coupe","https://images.unsplash.com/photo-1555215695-3004980ad54e?auto=format&fit=crop&w=1200&q=85"],["Range Rover","Sport","Dynamic SE · P400",119900,"SUV","https://images.unsplash.com/photo-1606664515524-ed2f786a0bd6?auto=format&fit=crop&w=1200&q=85"],["Audi","RS e-tron GT","quattro",103800,"Electric","https://images.unsplash.com/photo-1606664515524-ed2f786a0bd6?auto=format&fit=crop&w=1200&q=85"],["Lexus","LC 500","Inspiration Series",101500,"Coupe","https://images.unsplash.com/photo-1614200187524-dc4b892acf16?auto=format&fit=crop&w=1200&q=85"],["Tesla","Model S","Long Range AWD",72900,"Electric","https://images.unsplash.com/photo-1560958089-b8a1929	vm?auto=format&fit=crop&w=1200&q=85"],["Ford","Mustang","GT Premium",48900,"Coupe","https://images.unsplash.com/photo-1584345604476-8ec5	?auto=format&fit=crop&w=1200&q=85"]];
+const vehicles:Vehicle[]=Array.from({length:144},(_,i)=>{const c=catalog[i%catalog.length];return {id:i+1,year:2025-(i%4),make:String(c[0]),model:String(c[1]),trim:String(c[2]),price:Number(c[3])+(i%7)*1250,mileage:i%3===0?"New":(1200+(i*613)%42000).toLocaleString()+" mi",condition:i%3===0?"New":"Used",category:String(c[4]),image:String(c[5]),supplier:(i*13)%120+1};});
+const money=(n:number)=>new Intl.NumberFormat("en-US",{style:"currency",currency:"USD",maximumFractionDigits:0}).format(n);
+function App(){
+ const [tab,setTab]=useState<"vehicles"|"suppliers">("vehicles");const [query,setQuery]=useState("");const [condition,setCondition]=useState("All conditions");const [category,setCategory]=useState("All types");const [sort,setSort]=useState("Recommended");const [saved,setSaved]=useState<number[]>([]);const [selected,setSelected]=useState<Vehicle|null>(null);const [supplier,setSupplier]=useState<Supplier|null>(null);const [sellerOpen,setSellerOpen]=useState(false);const [mobileMenu,setMobileMenu]=useState(false);const [toast,setToast]=useState("");
+ const notify=(s:string)=>{setToast(s);window.setTimeout(()=>setToast(""),3000)};
+ const filtered=useMemo(()=>{let list=vehicles.filter(v=>(condition==="All conditions"||v.condition===condition)&&(category==="All types"||v.category===category)&&(`${v.year} ${v.make} ${v.model} ${v.trim}`.toLowerCase().includes(query.toLowerCase())));if(sort==="Price: low to high")list=[...list].sort((a,b)=>a.price-b.price);if(sort==="Price: high to low")list=[...list].sort((a,b)=>b.price-a.price);return list;},[query,condition,category,sort]);
+ const supplierFiltered=suppliers.filter(s=>(s.name+" "+s.city+" "+s.state+" "+s.type).toLowerCase().includes(query.toLowerCase()));
+ const chosenSupplier=selected?suppliers.find(s=>s.id===selected.supplier):null;
+ return <div className="market-shell">
+  <div className="market-topline"><span>THE OPEN AUTOMOTIVE MARKETPLACE</span><span className="topline-right"><Globe2 size={13}/> UNITED STATES <i/> BUY FROM INDEPENDENT SUPPLIERS</span></div>
+  <header className="market-header"><a className="brand" href="#">motorly<span>®</span><small>OPEN MARKET</small></a><nav className={mobileMenu?"market-nav show":"market-nav"}><a className="nav-current" href="#market" onClick={()=>setMobileMenu(false)}>Marketplace</a><a href="#suppliers" onClick={()=>{setTab("suppliers");setMobileMenu(false);}}>Suppliers</a><a href="#how-it-works">How it works</a></nav><div className="header-tools"><button className="saved-link" onClick={()=>notify(saved.length?`${saved.length} saved vehicles`:"No saved vehicles yet")}><Heart size={17}/><span>Saved {saved.length||""}</span></button><button className="sell-button" onClick={()=>setSellerOpen(true)}>Become a supplier <ArrowUpRight size={15}/></button><button className="mobile-toggle" onClick={()=>setMobileMenu(!mobileMenu)} aria-label="Open menu"><Menu/></button></div></header>
+  <main>
+   <section className="market-hero"><div className="hero-text"><div className="market-eyebrow"><span/> A BETTER WAY TO BUY AND SELL CARS</div><h1>Thousands of sellers.<br/>One <em>open market.</em></h1><p>Discover vehicles from independent dealers and specialist suppliers. Compare offers, talk directly to the seller and make your next move with confidence.</p><div className="hero-actions"><a className="primary-cta" href="#market">Explore the marketplace <ArrowUpRight size={16}/></a><button className="secondary-cta" onClick={()=>setSellerOpen(true)}>List your vehicles <ArrowRight size={16}/></button></div><div className="market-proof"><div><strong>120</strong><span>demo supplier profiles</span></div><i/><div><strong>144</strong><span>sample vehicle listings</span></div><i/><div><strong>1,000+</strong><span>supplier-ready platform</span></div></div></div><div className="hero-art"><img src="https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=1800&q=90" alt="Sports car on a scenic road"/><div className="hero-art-overlay"/><div className="hero-stamp"><span>THE MOTORLY MARKET</span><strong>More choice.<br/>More sellers.<br/><em>Your decision.</em></strong><ArrowUpRight size={20}/></div><div className="hero-caption">INDEPENDENT SELLERS · SHARED MARKETPLACE</div></div></section>
+   <section className="market-stats"><div><Users/><strong>One marketplace</strong><span>Independent suppliers in one place</span></div><div><ShieldCheck/><strong>Trust built in</strong><span>Supplier checks and listing moderation</span></div><div><MessageCircle/><strong>Direct conversations</strong><span>Speak to the seller before you buy</span></div><div><Globe2/><strong>Room to go global</strong><span>Designed for international expansion</span></div></section>
+   <section className="marketplace-section" id="market"><div className="section-title"><div><div className="market-eyebrow"><span/> MOTORLY OPEN MARKET</div><h2>Find the right car. <em>From the right seller.</em></h2><p>Browse the market or discover the businesses behind the listings.</p></div><div className="market-count"><strong>{tab==="vehicles"?filtered.length:supplierFiltered.length}</strong><span>{tab==="vehicles"?"vehicles matching":"supplier profiles"}</span></div></div>
+    <div className="market-search"><Search size={19}/><input value={query} onChange={e=>setQuery(e.target.value)} placeholder={tab==="vehicles"?"Search make, model, year or supplier location":"Search supplier, city or specialty"}/><button onClick={()=>{setQuery("");setCondition("All conditions");setCategory("All types");}}>Clear</button></div>
+    <div className="market-tabs"><div className="tab-switch"><button className={tab==="vehicles"?"selected":""} onClick={()=>setTab("vehicles")}><CarFront size={17}/> Vehicles <span>144</span></button><button className={tab==="suppliers"?"selected":""} onClick={()=>setTab("suppliers")}><Store size={17}/> Suppliers <span>120</span></button></div>{tab==="vehicles"?<div className="market-filters"><select value={condition} onChange={e=>setCondition(e.target.value)}><option>All conditions</option><option>New</option><option>Used</option></select><select value={category} onChange={e=>setCategory(e.target.value)}><option>All types</option><option>SUV</option><option>Coupe</option><option>Electric</option></select><select value={sort} onChange={e=>setSort(e.target.value)}><option>Recommended</option><option>Price: low to high</option><option>Price: high to low</option></select><SlidersHorizontal size={17}/></div>:<div className="supplier-filter-label"><Building2 size={16}/> INDEPENDENT SELLER DIRECTORY</div>}</div>
+    {tab==="vehicles"? <><div className="listing-grid">{filtered.slice(0,24).map(v=>{const s=suppliers.find(x=>x.id===v.supplier)!;return <article className="listing-card" key={v.id}><button className={"listing-save "+(saved.includes(v.id)?"is-saved":"")} onClick={()=>setSaved(a=>a.includes(v.id)?a.filter(x=>x!==v.id):[...a,v.id])} aria-label="Save vehicle"><Heart size={17} fill={saved.includes(v.id)?"currentColor":"none"}/></button><button className="listing-image" onClick={()=>setSelected(v)}><img src={v.image} alt={v.year+" "+v.make+" "+v.model}/><span className="condition-pill">{v.condition}</span><span className="image-view">View vehicle <ArrowUpRight size={14}/></span></button><div className="listing-body"><div className="listing-meta"><span>{v.year} · {v.category}</span><span>{v.mileage}</span></div><h3>{v.make} <em>{v.model}</em></h3><p className="listing-trim">{v.trim}</p><div className="listing-price">{money(v.price)} <small>USD</small></div><button className="seller-mini" onClick={()=>setSupplier(s)}><span className="seller-avatar">{s.initials}</span><span><b>{s.name}</b><small><MapPin size={11}/> {s.city}, {s.state}</small></span>{s.verified&&<BadgeCheck size={16} className="verified-icon"/>}</button><button className="listing-enquire" onClick={()=>setSelected(v)}>View listing <ArrowRight size={15}/></button></div></article>})}</div>{filtered.length===0&&<div className="no-results">No vehicles match those filters. Try a broader search.</div>}<div className="results-footer">Showing {Math.min(filtered.length,24)} of {filtered.length} matching sample listings <button onClick={()=>notify("More live inventory will appear as suppliers join Motorly.")}>Explore supplier inventory <ArrowRight size={14}/></button></div></>:<><div className="supplier-grid">{supplierFiltered.slice(0,30).map(s=><article className="supplier-card" key={s.id}><div className="supplier-card-top"><div className="supplier-avatar">{s.initials}</div><span className={s.verified?"verification":"verification pending"}>{s.verified?<><BadgeCheck size={13}/> Demo verified</>:<>Review pending</>}</span></div><h3>{s.name}</h3><p className="supplier-type">{s.type}</p><div className="supplier-location"><MapPin size={13}/> {s.city}, {s.state}</div><div className="supplier-card-foot"><span><strong>{s.listings}</strong> sample listings</span><span>★ {s.rating}</span></div><button onClick={()=>setSupplier(s)}>View supplier <ArrowUpRight size={15}/></button></article>)}</div><div className="results-footer">Showing {Math.min(supplierFiltered.length,30)} of {supplierFiltered.length} demo supplier profiles <span>Demo profiles are illustrative, not real businesses.</span></div></>}
+   </section>
+   <section className="seller-banner"><div><div className="market-eyebrow"><span/> FOR DEALERS, SELLERS & WHOLESALERS</div><h2>Your inventory deserves<br/><em>a bigger audience.</em></h2><p>Bring your vehicles to a shared marketplace. Create a storefront, manage your listings and connect with interested buyers.</p><button className="primary-cta" onClick={()=>setSellerOpen(true)}>Apply to sell on Motorly <ArrowUpRight size={16}/></button></div><div className="seller-benefits"><div><Check/> Your own supplier storefront</div><div><Check/> Manage listings and enquiries</div><div><Check/> Reach buyers beyond your location</div><div><Check/> No need to build your own website</div></div></section>
+   <section className="how-section" id="how-it-works"><div className="market-eyebrow"><span/> A MORE OPEN WAY TO TRADE</div><h2>Simple for buyers.<br/><em>Powerful for sellers.</em></h2><div className="steps-grid"><article><b>01</b><h3>Discover</h3><p>Search vehicles across independent suppliers in one marketplace.</p></article><article><b>02</b><h3>Compare</h3><p>Review vehicle details, seller information, location and pricing.</p></article><article><b>03</b><h3>Connect</h3><p>Contact the supplier directly to ask questions and arrange next steps.</p></article><article><b>04</b><h3>Complete securely</h3><p>Verify the vehicle, paperwork and payment arrangements before committing.</p></article></div><div className="market-disclaimer"><CircleHelp size={17}/><p><strong>Motorly is the marketplace intermediary, not the vehicle owner.</strong> Buyers transact with independent sellers. Listings and suppliers shown in this preview are sample demo data. Live supplier verification, secure messaging, payments, escrow and transaction protection must be connected before real transactions are offered.</p></div></section>
+  </main>
+  <footer className="market-footer"><a className="brand footer-brand" href="#">motorly<span>®</span><small>OPEN MARKET</small></a><span>AN OPEN MARKET FOR THE WAY PEOPLE BUY CARS.</span><span>© 2026 MOTORLY · CALIFORNIA, USA</span></footer>
+  {selected&&<div className="modal-shade" onClick={()=>setSelected(null)}><div className="detail-modal" onClick={e=>e.stopPropagation()}><button className="modal-x" onClick={()=>setSelected(null)}><X/></button><img src={selected.image} alt={selected.make+" "+selected.model}/><div className="detail-copy"><div className="market-eyebrow"><span/> MARKETPLACE LISTING · #{String(selected.id).padStart(4,"0")}</div><h2>{selected.year} {selected.make} <em>{selected.model}</em></h2><p>{selected.trim} · {selected.mileage}</p><strong className="detail-price">{money(selected.price)} USD</strong><div className="detail-seller"><span className="seller-avatar">{chosenSupplier?.initials}</span><div><b>{chosenSupplier?.name}</b><small>{chosenSupplier?.city}, {chosenSupplier?.state} · Demo profile</small></div>{chosenSupplier?.verified&&<BadgeCheck/>}</div><p className="detail-note">This is a sample marketplace listing. In the live marketplace, buyers will be able to message the supplier, request vehicle documents and arrange an independent inspection.</p><button className="primary-cta full-cta" onClick={()=>notify("Supplier messaging will be enabled when marketplace accounts are connected.")}>Contact supplier <MessageCircle size={16}/></button></div></div></div>}
+  {supplier&&<div className="modal-shade" onClick={()=>setSupplier(null)}><div className="supplier-modal" onClick={e=>e.stopPropagation()}><button className="modal-x" onClick={()=>setSupplier(null)}><X/></button><div className="supplier-avatar large-avatar">{supplier.initials}</div><div className="market-eyebrow"><span/> SUPPLIER PROFILE · DEMO</div><h2>{supplier.name}</h2><p>{supplier.type}</p><div className="supplier-profile-stats"><div><b>{supplier.listings}</b><small>Sample listings</small></div><div><b>★ {supplier.rating}</b><small>Demo rating</small></div><div><b>{supplier.city}</b><small>{supplier.state}</small></div></div><div className="demo-notice">Illustrative supplier profile. This is not a real business and has not completed identity or business verification.</div><button className="primary-cta full-cta" onClick={()=>{setSupplier(null);notify("Supplier contact opens after a real supplier registers.")}}>Contact supplier <MessageCircle size={16}/></button></div></div>}
+  {sellerOpen&&<div className="modal-shade" onClick={()=>setSellerOpen(false)}><div className="seller-modal" onClick={e=>e.stopPropagation()}><button className="modal-x" onClick={()=>setSellerOpen(false)}><X/></button><div className="market-eyebrow"><span/> JOIN THE MOTORLY MARKET</div><h2>Put your inventory<br/><em>in the open.</em></h2><p>Supplier applications will be reviewed before a storefront goes live. This preview form demonstrates the onboarding flow; it does not yet create a live account.</p><form onSubmit={e=>{e.preventDefault();notify("Application preview submitted. Connect the supplier backend to receive real applications.");setSellerOpen(false);}}><label>Business or seller name<input required placeholder="Your dealership / business name"/></label><label>Contact email<input type="email" required placeholder="you@business.com"/></label><label>Supplier type<select required defaultValue=""><option value="" disabled>Select your business type</option>{supplierTypes.map(t=><option key={t}>{t}</option>)}</select></label><label>Business location<input required placeholder="City, State"/></label><button className="primary-cta full-cta" type="submit">Submit supplier application <ArrowUpRight size={16}/></button><small>Live applications require backend registration, document upload and admin approval.</small></form></div></div>}
+  {toast&&<div className="market-toast"><Check size={16}/>{toast}</div>}
+ </div>
 }
-
 export default App;
