@@ -1,5 +1,5 @@
 import { useMemo, useState } from "react";
-import { ArrowUpRight, BadgeCheck, Building2, CarFront, Check, CircleHelp, Globe2, Heart, MapPin, Menu, MessageCircle, Search, ShieldCheck, Store, Users, X } from "lucide-react";
+import { ArrowUpRight, BadgeCheck, Building2, CarFront, Check, CircleHelp, Globe2, Heart, MapPin, Menu, MessageCircle, Search, ShieldCheck, SlidersHorizontal, X } from "lucide-react";
 
 type Supplier = { id:number; name:string; city:string; state:string; country:string; type:string; rating:string; listings:number; verified:boolean; initials:string; };
 type Vehicle = { id:number; year:number; make:string; model:string; trim:string; price:number; mileage:string; condition:"New"|"Used"; category:string; image:string; supplier:number; };
